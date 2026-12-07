@@ -1,0 +1,55 @@
+# EMOTISWARM-ML Research Benchmark Configuration
+# Multi-seed controlled experiment comparing Rational, Single-Emotion, and Blended-Emotion agents.
+
+experiment:
+  name: "research_benchmark"
+  mode: "research"
+  train_seeds: [11, 22, 33, 44, 55]
+  eval_seeds: [1001, 1002, 1003, 1004, 1005]
+  num_train_episodes: 400
+  num_eval_episodes: 30
+
+environment:
+  grid_size: [10, 10, 10]
+  num_agents: 5
+  num_static_obstacles: 55
+  num_dynamic_obstacles: 6
+  num_danger_zones: 35
+  num_safe_regions: 12
+  dynamic_update_interval: 4
+  env_shift_step: 30
+  max_steps_per_episode: 100
+  allow_stay_action: true
+  communication_radius: 2
+  sensor_radius: 2
+
+rewards:
+  goal_reached: 100.0
+  movement_cost: -1.0
+  invalid_movement: -5.0
+  obstacle_collision: -10.0
+  agent_collision: -10.0
+  danger_encounter: -20.0
+  cooperation_bonus: 5.0
+  progress_shaping_weight: 2.0
+
+q_learning:
+  learning_rate: 0.20
+  discount_factor: 0.95
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.988
+  eval_epsilon: 0.02
+
+emotions:
+  decay_rate: 0.15
+  appraisal_gain: 0.65
+  regulation_threshold: 0.85
+  regulation_factor: 0.80
+  fear_weight: 1.0
+  excitement_weight: 0.8
+  trust_weight: 0.7
+  frustration_weight: 0.9
+  modulation_scale: 8.0
+  blending_top_k: 2
+  blending_min_threshold: 0.15

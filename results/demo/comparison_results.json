@@ -1,0 +1,180 @@
+{
+  "configuration": {
+    "experiment": {
+      "name": "quick_demo",
+      "mode": "demo",
+      "train_seed": 42,
+      "train_seeds": [
+        42
+      ],
+      "eval_seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "num_train_episodes": 150,
+      "num_eval_episodes": 20
+    },
+    "environment": {
+      "grid_size": [
+        10,
+        10,
+        10
+      ],
+      "num_agents": 4,
+      "num_static_obstacles": 45,
+      "num_dynamic_obstacles": 4,
+      "num_danger_zones": 25,
+      "num_safe_regions": 10,
+      "dynamic_update_interval": 5,
+      "env_shift_step": 25,
+      "max_steps_per_episode": 80,
+      "allow_stay_action": true,
+      "communication_radius": 2,
+      "sensor_radius": 2
+    },
+    "rewards": {
+      "goal_reached": 100.0,
+      "movement_cost": -1.0,
+      "invalid_movement": -5.0,
+      "obstacle_collision": -10.0,
+      "agent_collision": -10.0,
+      "danger_encounter": -20.0,
+      "cooperation_bonus": 5.0,
+      "progress_shaping_weight": 2.0
+    },
+    "q_learning": {
+      "learning_rate": 0.2,
+      "discount_factor": 0.95,
+      "epsilon_start": 1.0,
+      "epsilon_min": 0.05,
+      "epsilon_decay": 0.975,
+      "eval_epsilon": 0.02
+    },
+    "emotions": {
+      "decay_rate": 0.15,
+      "appraisal_gain": 0.65,
+      "regulation_threshold": 0.85,
+      "regulation_factor": 0.8,
+      "fear_weight": 1.0,
+      "excitement_weight": 0.8,
+      "trust_weight": 0.7,
+      "frustration_weight": 0.9,
+      "modulation_scale": 8.0,
+      "blending_top_k": 2,
+      "blending_min_threshold": 0.15
+    }
+  },
+  "results": [
+    {
+      "agent_category": "rational",
+      "num_seeds": 5,
+      "episodes_per_seed": 20,
+      "avg_agent_external_reward_mean": 23.2075,
+      "avg_agent_external_reward_std": 19.841275790634025,
+      "swarm_total_external_reward_mean": 92.83,
+      "swarm_total_external_reward_std": 79.3651031625361,
+      "goal_completion_rate_mean": 0.78,
+      "goal_completion_rate_std": 0.08536685539481938,
+      "full_swarm_success_rate_mean": 0.36,
+      "full_swarm_success_rate_std": 0.1392838827718412,
+      "obstacle_collisions_mean": 3.22,
+      "obstacle_collisions_std": 2.3406409378629607,
+      "agent_collisions_mean": 0.06,
+      "agent_collisions_std": 0.04898979485566356,
+      "danger_encounters_mean": 2.1900000000000004,
+      "danger_encounters_std": 0.9189124006128114,
+      "cooperation_frequency_mean": 0.12,
+      "cooperation_frequency_std": 0.08124038404635961,
+      "communication_events_mean": 0.6599999999999999,
+      "communication_events_std": 0.31368774282716244,
+      "post_shift_danger_rate_mean": 0.029037482497054623,
+      "post_shift_danger_rate_std": 0.018293889203783328,
+      "successful_agent_steps_mean": 15.92783294480942,
+      "successful_agent_steps_std": 0.9019988208253662,
+      "successful_swarm_steps_mean": 28.673333333333336,
+      "successful_swarm_steps_std": 5.641646725715619,
+      "emotion_distribution": {
+        "fear": 0.0,
+        "excitement": 0.0,
+        "trust": 0.0,
+        "frustration": 0.0,
+        "neutral": 1.0
+      }
+    },
+    {
+      "agent_category": "single_emotion",
+      "num_seeds": 5,
+      "episodes_per_seed": 20,
+      "avg_agent_external_reward_mean": 73.88,
+      "avg_agent_external_reward_std": 3.5248723381138185,
+      "swarm_total_external_reward_mean": 295.52,
+      "swarm_total_external_reward_std": 14.099489352455274,
+      "goal_completion_rate_mean": 0.9275,
+      "goal_completion_rate_std": 0.020000000000000018,
+      "full_swarm_success_rate_mean": 0.7300000000000001,
+      "full_swarm_success_rate_std": 0.06782329983125268,
+      "obstacle_collisions_mean": 0.09,
+      "obstacle_collisions_std": 0.05830951894845301,
+      "agent_collisions_mean": 0.05,
+      "agent_collisions_std": 0.0316227766016838,
+      "danger_encounters_mean": 0.37,
+      "danger_encounters_std": 0.10295630140987,
+      "cooperation_frequency_mean": 0.09000000000000001,
+      "cooperation_frequency_std": 0.05830951894845301,
+      "communication_events_mean": 0.6,
+      "communication_events_std": 0.19999999999999998,
+      "post_shift_danger_rate_mean": 0.0006060606060606061,
+      "post_shift_danger_rate_std": 0.0012121212121212121,
+      "successful_agent_steps_mean": 11.737795172863667,
+      "successful_agent_steps_std": 0.5329814991137514,
+      "successful_swarm_steps_mean": 17.067981038569275,
+      "successful_swarm_steps_std": 1.1301674363952476,
+      "emotion_distribution": {
+        "fear": 0.00955987833717431,
+        "excitement": 0.9788766063314192,
+        "trust": 0.0,
+        "frustration": 0.011563515331406595,
+        "neutral": 0.0
+      }
+    },
+    {
+      "agent_category": "blended_emotion",
+      "num_seeds": 5,
+      "episodes_per_seed": 20,
+      "avg_agent_external_reward_mean": 63.042500000000004,
+      "avg_agent_external_reward_std": 8.61487304027169,
+      "swarm_total_external_reward_mean": 252.17000000000002,
+      "swarm_total_external_reward_std": 34.45949216108676,
+      "goal_completion_rate_mean": 0.9025000000000001,
+      "goal_completion_rate_std": 0.02150581316760657,
+      "full_swarm_success_rate_mean": 0.67,
+      "full_swarm_success_rate_std": 0.09273618495495704,
+      "obstacle_collisions_mean": 0.8800000000000001,
+      "obstacle_collisions_std": 1.4465821787924804,
+      "agent_collisions_mean": 0.05,
+      "agent_collisions_std": 0.0447213595499958,
+      "danger_encounters_mean": 0.9600000000000002,
+      "danger_encounters_std": 1.3316906547693426,
+      "cooperation_frequency_mean": 0.06999999999999999,
+      "cooperation_frequency_std": 0.039999999999999994,
+      "communication_events_mean": 0.55,
+      "communication_events_std": 0.13784048752090222,
+      "post_shift_danger_rate_mean": 0.031257520965170885,
+      "post_shift_danger_rate_std": 0.04742325017574423,
+      "successful_agent_steps_mean": 12.67383253861066,
+      "successful_agent_steps_std": 0.37543763556843396,
+      "successful_swarm_steps_mean": 21.80935897435897,
+      "successful_swarm_steps_std": 3.128486420728262,
+      "emotion_distribution": {
+        "fear": 0.026350361586094422,
+        "excitement": 0.9282708936534098,
+        "trust": 0.0,
+        "frustration": 0.04537874476049571,
+        "neutral": 0.0
+      }
+    }
+  ]
+}

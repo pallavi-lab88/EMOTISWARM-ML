@@ -1,0 +1,50 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Testing and coverage
+.pytest_cache/
+.matplotlib_cache/
+.coverage
+htmlcov/
+
+# Temporary and OS files
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials, secrets, and local configs
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+credentials.*
+.streamlit/secrets.toml
+
+# Private research documents
+private_docs/
+*.private.md
+
+# Interactive dashboard scratch outputs
+models/interactive_run/
+results/interactive_run/
+
+# Large binary checkpoints (keep lightweight demo/eval models if small, exclude large dumps)
+*.h5
+*.ckpt
+*.pt
+*.pth
